@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow" data-podglad>
+<title>Kopuły astronomiczne i automatyka obserwatoriów | ScopeDome</title>
+<meta name="description" content="Producent kopuł astronomicznych ScopeDome: kopuły 2M, 3M, 4M, 5,5 m, Clamshell i RollOffRoof oraz automatyka obserwatoriów zgodna z ASCOM. Ponad 700 kopuł na świecie.">
+<link rel="preload" href="fonts/jost-rdzen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" media="(min-width:701px)" href="img/hero-chile-1400.webp" imagesrcset="img/hero-chile-800.webp 800w, img/hero-chile-1400.webp 1400w, img/hero-chile-2048.webp 2048w" imagesizes="(max-aspect-ratio:3/2) 150vh, 100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(max-width:700px)" href="img/hero-chile-m-960.webp" imagesrcset="img/hero-chile-m-600.webp 600w, img/hero-chile-m-960.webp 960w" imagesizes="72vh" fetchpriority="high">
+<style>
+@font-face{font-family:Jost;font-weight:300 700;font-display:swap;src:url(fonts/jost-rdzen.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2026,U+20AC}
+@font-face{font-family:Jost;font-weight:300 700;font-display:swap;src:url(fonts/jost-pl.woff2) format("woff2");unicode-range:U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C}
+@font-face{font-family:Manrope;font-weight:400 700;font-display:swap;src:url(fonts/manrope-rdzen.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2026,U+20AC}
+@font-face{font-family:Manrope;font-weight:400 700;font-display:swap;src:url(fonts/manrope-pl.woff2) format("woff2");unicode-range:U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C}
+:root{--granat:#032A79;--noc:#06164A;--blekit:#87ADF6;--luk:#F5853D;--szary:#F2F5FA;--linia:#DCE3EE;--tekst:#172033;--szary-t:#4B5568}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font:17px/1.65 Manrope,system-ui,sans-serif;color:var(--tekst);background:#fff;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--granat)}
+h1,h2,h3{font-family:Jost,system-ui,sans-serif;line-height:1.12;margin:0;color:var(--granat);font-weight:600;letter-spacing:-.01em}
+h2{font-size:clamp(30px,3.4vw,46px)}
+h3{font-size:23px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.luk{display:block;width:150px;height:24px;color:var(--luk);margin:16px 0 0}
+.przycisk{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;font:600 17px/1 Jost,sans-serif;text-decoration:none;border-radius:4px;border:2px solid transparent;transition:background .2s,color .2s,border-color .2s}
+.p-luk{background:var(--luk);color:var(--granat)}
+.p-luk:hover{background:#ff9a5a}
+.p-jasny{border-color:rgba(255,255,255,.75);color:#fff}
+.p-jasny:hover{background:#fff;color:var(--granat)}
+.p-granat{background:var(--granat);color:#fff}
+.p-granat:hover{background:#0a3a9c}
+
+/* nagłówek */
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--linia)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:76px}
+.logo img{height:46px;width:auto}
+.menu{display:flex;gap:26px;margin-left:auto;align-items:center}
+.menu a{text-decoration:none;font:500 16px/1 Jost,sans-serif;color:var(--tekst);padding:8px 0;border-bottom:2px solid transparent}
+.menu a:hover{border-bottom-color:var(--luk)}
+.jezyk{display:flex;font:600 14px/1 Jost,sans-serif;border:1px solid var(--linia);border-radius:4px;overflow:hidden}
+.jezyk span{padding:7px 9px;color:var(--szary-t)}
+.jezyk span[aria-current]{background:var(--granat);color:#fff}
+.top .p-granat{min-height:44px;padding:0 18px;font-size:16px}
+.burger{display:none;margin-left:auto;width:46px;height:46px;border:1px solid var(--linia);background:#fff;border-radius:4px;cursor:pointer;padding:0}
+.burger span{display:block;width:22px;height:2px;background:var(--granat);margin:5px auto;transition:transform .2s,opacity .2s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* pierwszy ekran */
+.hero{position:relative;min-height:calc(100svh - 76px);display:flex;align-items:stretch;color:#fff;overflow:hidden;background:var(--noc)}
+.hero picture{position:absolute;inset:0}
+.hero picture img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,14,46,.78) 0%,rgba(4,14,46,.45) 34%,rgba(4,14,46,0) 58%),linear-gradient(180deg,rgba(4,14,46,.35) 0%,rgba(4,14,46,0) 30%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-top:clamp(40px,9vh,120px);padding-bottom:clamp(40px,8vh,100px);display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.hero h1{color:#fff;font-size:clamp(40px,4.1vw,60px);max-width:15em;font-weight:600}
+.hero h1 small{display:block;font-size:.48em;font-weight:400;color:var(--blekit);margin-top:.4em;letter-spacing:0}
+.hero .luk{width:190px;height:28px;margin:22px 0 0}
+.hero p{max-width:30em;font-size:clamp(17px,1.35vw,20px);margin:18px 0 0;color:#E6ECF8}
+.hero .akcje{display:flex;flex-wrap:wrap;gap:14px}
+.podpis-foto{position:absolute;right:24px;bottom:18px;z-index:1;font-size:13px;color:rgba(255,255,255,.75)}
+
+/* modele */
+.sekcja{padding:clamp(72px,9vw,120px) 0}
+.glowa{display:grid;grid-template-columns:1fr 1fr;gap:40px 64px;align-items:end;margin-bottom:52px}
+.glowa p{margin:0;color:var(--szary-t);max-width:34em}
+.skala{display:block;width:100%;height:auto;color:var(--granat);margin:0 0 56px}
+.skala text{font:500 15px Jost,sans-serif;fill:var(--szary-t)}
+.modele{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 32px}
+.model{display:flex;flex-direction:column}
+.model-foto{aspect-ratio:4/3;overflow:hidden;background:var(--szary);border-radius:3px}
+.model-foto img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.model:hover .model-foto img{transform:scale(1.03)}
+.model-opis{padding-top:20px;display:flex;flex-direction:column;flex:1}
+.horyzont{display:block;width:100%;height:14px;color:var(--luk);margin:12px 0 2px}
+.model-opis p{margin:10px 0 16px;color:var(--szary-t);font-size:16px}
+.model dl{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 18px;border-top:1px solid var(--linia);border-bottom:1px solid var(--linia)}
+.model dl div{padding:12px 0 12px 12px;border-left:1px solid var(--linia)}
+.model dl div:first-child{padding-left:0;border-left:0}
+.model dt{font-size:13px;color:var(--szary-t)}
+.model dd{margin:2px 0 0;font:600 18px/1.2 Jost,sans-serif;color:var(--granat)}
+.wiecej{margin-top:auto;font:600 16px Jost,sans-serif;text-decoration:none;color:var(--granat);display:inline-flex;align-items:center;gap:8px;align-self:flex-start}
+.wiecej::after{content:"";width:22px;height:2px;background:var(--luk);transition:width .2s}
+.wiecej:hover::after{width:34px}
+
+/* budowa */
+.budowa{background:var(--szary)}
+.budowa .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
+.budowa figure{margin:0}
+.budowa figure img{width:100%;border-radius:3px}
+figcaption{font-size:14px;color:var(--szary-t);margin-top:10px}
+.cechy{list-style:none;margin:32px 0 0;padding:0}
+.cechy li{position:relative;padding:16px 0 16px 46px;border-top:1px solid var(--linia)}
+.cechy li:last-child{border-bottom:1px solid var(--linia)}
+.cechy li::before{content:"";position:absolute;left:0;top:23px;width:28px;height:14px;border:2px solid var(--luk);border-bottom:0;border-radius:28px 28px 0 0}
+.cechy b{color:var(--granat);font-weight:700}
+
+/* automatyka */
+.auto .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center}
+.auto figure{margin:0}
+.auto figure img{border-radius:3px;width:100%}
+.lista-auto{list-style:none;margin:28px 0 0;padding:0}
+.lista-auto li{display:grid;grid-template-columns:minmax(0,14em) 1fr;gap:4px 24px;padding:14px 0;border-top:1px solid var(--linia)}
+.lista-auto li:last-child{border-bottom:1px solid var(--linia)}
+.lista-auto b{font:600 18px/1.3 Jost,sans-serif;color:var(--granat)}
+.lista-auto span{color:var(--szary-t);font-size:16px}
+.uwaga{margin:26px 0 0;padding-left:18px;border-left:3px solid var(--luk)}
+.wstep{color:var(--szary-t);margin:20px 0 0}
+
+/* realizacje */
+.realizacje{background:var(--noc);color:#E6ECF8;overflow:hidden}
+.realizacje h2{color:#fff}
+.realizacje .glowa p{color:#C3CEE6}
+.tor-nav{display:flex;gap:10px;margin-top:24px}
+.tor-nav button{width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.tor-nav button:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.tor-nav svg{width:20px;height:20px}
+.tor{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(32px,calc((100vw - 1240px)/2 + 32px)) 6px;scroll-padding:0 max(32px,calc((100vw - 1240px)/2 + 32px));scrollbar-width:none;cursor:grab;user-select:none}
+.tor::-webkit-scrollbar{display:none}
+.tor.ciagnie{cursor:grabbing;scroll-snap-type:none}
+.real{flex:none;margin:0;scroll-snap-align:start;width:min(calc(var(--ar) * 320px),560px)}
+.real img{width:100%;height:320px;object-fit:cover;border-radius:3px;pointer-events:none}
+.real figcaption{display:flex;justify-content:space-between;gap:12px;padding:12px 2px 0;margin:0;font-size:15px}
+.real figcaption b{font:600 17px Jost,sans-serif;color:#fff}
+.real figcaption span{color:var(--blekit)}
+.dol{display:flex;flex-wrap:wrap;gap:16px 40px;margin-top:44px;align-items:center}
+.dol a{color:#fff;font:600 16px Jost,sans-serif;text-decoration:none;display:inline-flex;gap:10px;align-items:center}
+.dol a::after{content:"";width:22px;height:2px;background:var(--luk)}
+
+/* dystrybutorzy */
+.dystr{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin:0;padding:0;list-style:none}
+.dystr li{padding:16px 0;border-top:1px solid var(--linia)}
+.dystr b{display:block;font:600 18px/1.3 Jost,sans-serif;color:var(--granat)}
+.dystr span{font-size:15px;color:var(--szary-t)}
+.sklep{margin-top:44px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
+.sklep p{margin:0;color:var(--szary-t)}
+
+/* zapytanie */
+.zapytanie{background:var(--szary)}
+.zapytanie .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.kontakt-dane{margin-top:30px;display:grid;gap:18px}
+.kontakt-dane div{padding-top:16px;border-top:1px solid var(--linia)}
+.kontakt-dane b{display:block;font:600 18px Jost,sans-serif;color:var(--granat)}
+.kontakt-dane a{text-decoration:none;font-weight:600}
+.kontakt-dane span{color:var(--szary-t);font-size:15px}
+form{background:#fff;padding:36px;border-radius:4px;border:1px solid var(--linia);display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{display:grid;gap:6px;font:500 15px Jost,sans-serif;color:var(--granat)}
+label.cala{grid-column:1/-1}
+input,select,textarea{font:16px Manrope,sans-serif;color:var(--tekst);border:1px solid #C9D3E3;border-radius:4px;padding:13px 14px;background:#fff;width:100%}
+textarea{min-height:130px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blekit);border-color:var(--granat)}
+form .przycisk{grid-column:1/-1;justify-self:start;border:0;cursor:pointer}
+.info-form{grid-column:1/-1;margin:0;font-size:14px;color:var(--szary-t)}
+
+/* stopka */
+.stopka{padding:52px 0 36px;border-top:1px solid var(--linia);font-size:15px;color:var(--szary-t)}
+.stopka .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:32px}
+.stopka h3{font-size:17px;margin-bottom:10px}
+.stopka ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.stopka a{color:var(--szary-t);text-decoration:none}
+.stopka a:hover{color:var(--granat)}
+.stopka .luk{width:120px;margin-top:12px}
+.stopka-dol{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:24px;margin-top:8px;border-top:1px solid var(--linia)}
+.wylinka-badge{display:inline-flex;align-items:center;gap:.4em;color:inherit;text-decoration:none;font-size:.875em;line-height:1;opacity:.85}
+.wylinka-badge:hover,.wylinka-badge:focus-visible{opacity:1}
+.wylinka-badge:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:2px}
+.wylinka-badge svg{width:18px;height:18px;flex:none;overflow:visible}
+.wylinka-badge b{font-weight:600}
+.wylinka-badge .wy-old{opacity:.45;transform-origin:40px 30px;transition:transform .32s cubic-bezier(.3,.7,.4,1),opacity .32s ease-out}
+.wylinka-badge .wy-pod{opacity:0;transition:opacity .2s ease-out .08s}
+.wylinka-badge:hover .wy-old,.wylinka-badge:focus-visible .wy-old{transform:translate(9px,7px) rotate(9deg);opacity:0}
+.wylinka-badge:hover .wy-pod,.wylinka-badge:focus-visible .wy-pod{opacity:1}
+@media (prefers-reduced-motion:reduce){.wylinka-badge .wy-old,.wylinka-badge .wy-pod{transition:none}.wylinka-badge:hover .wy-old,.wylinka-badge:focus-visible .wy-old{transform:none;opacity:.45}.wylinka-badge:hover .wy-pod,.wylinka-badge:focus-visible .wy-pod{opacity:0}}
+
+@media (max-width:1100px){
+ .menu{gap:18px}
+ .top .p-granat{display:none}
+ .modele{grid-template-columns:repeat(2,1fr)}
+ .dystr{grid-template-columns:repeat(2,1fr)}
+ .budowa .wrap,.auto .wrap,.zapytanie .wrap{grid-template-columns:1fr;gap:44px}
+ .stopka .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+ .menu{position:fixed;inset:76px 0 auto 0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 22px;border-bottom:1px solid var(--linia);box-shadow:0 14px 28px rgba(3,42,121,.1);display:none}
+ .menu.otwarte{display:flex}
+ .menu a{padding:15px 0;border-bottom:1px solid var(--linia);font-size:19px}
+ .menu .jezyk{align-self:flex-start;margin-top:16px}
+ .burger{display:block}
+ .glowa{grid-template-columns:1fr;gap:18px;margin-bottom:36px}
+}
+@media (max-width:700px){
+ body{font-size:16px}
+ .wrap{padding:0 18px}
+ .top .wrap{height:64px;gap:12px}
+ .logo img{height:38px}
+ .menu{top:64px}
+ html{scroll-padding-top:70px}
+ .hero{min-height:calc(100svh - 64px)}
+ .hero picture img{object-position:50% 70%}
+ .hero::after{background:linear-gradient(180deg,rgba(4,14,46,.82) 0%,rgba(4,14,46,.55) 42%,rgba(4,14,46,.05) 62%,rgba(4,14,46,.35) 100%)}
+ .hero .wrap{padding-top:28px;padding-bottom:24px;gap:24px}
+ .hero h1{font-size:clamp(30px,8.4vw,40px)}
+ .hero .luk{width:140px;height:22px;margin-top:14px}
+ .hero p{font-size:16px;margin-top:12px;line-height:1.55}
+ .hero .akcje{margin-top:0;gap:10px}
+ .hero .akcje .przycisk{flex:1 1 100%;min-height:50px}
+ .podpis-foto{display:none}
+ br.d{display:none}
+ .modele{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 -18px;padding:0 18px 8px;scroll-padding:0 18px;scrollbar-width:none}
+ .modele::-webkit-scrollbar{display:none}
+ .model{flex:none;width:82vw;scroll-snap-align:start}
+ .skala{display:none}
+ .lista-auto li{grid-template-columns:1fr}
+ .real{width:min(calc(var(--ar) * 240px),84vw)}
+ .real img{height:240px}
+ .tor{padding:0 18px 6px;scroll-padding:0 18px;gap:12px}
+ .dystr{grid-template-columns:1fr}
+ form{grid-template-columns:1fr;padding:22px}
+ .stopka .wrap{grid-template-columns:1fr 1fr;gap:26px 18px}
+ .stopka .wrap>div:first-child{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="logo" href="#" aria-label="ScopeDome, strona główna"><img src="img/logo-scopedome.webp" width="500" height="155" alt="ScopeDome sky observatory"></a>
+  <nav class="menu" id="menu" aria-label="Menu główne">
+   <a href="#kopuly">Kopuły</a>
+   <a href="#automatyka">Automatyka</a>
+   <a href="#realizacje">Realizacje</a>
+   <a href="#dystrybutorzy">Dystrybutorzy</a>
+   <a href="#pobieranie">Pobieranie</a>
+   <a href="#zapytanie">Kontakt</a>
+   <div class="jezyk" aria-label="Wersja językowa"><span aria-current="true">PL</span><span>EN</span></div>
+  </nav>
+  <a class="przycisk p-granat" href="#zapytanie">Zapytanie ofertowe</a>
+  <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span><span></span></button>
+ </div>
+</header>
+
+<main>
+<section class="hero">
+ <picture>
+  <source media="(max-width:700px)" srcset="img/hero-chile-m-600.webp 600w, img/hero-chile-m-960.webp 960w" sizes="72vh" width="960" height="1366">
+  <img src="img/hero-chile-1400.webp" srcset="img/hero-chile-800.webp 800w, img/hero-chile-1400.webp 1400w, img/hero-chile-2048.webp 2048w" sizes="(max-aspect-ratio:3/2) 150vh, 100vw" width="2048" height="1366" alt="Trzy kopuły ScopeDome 4M w Chile pod Drogą Mleczną" fetchpriority="high">
+ </picture>
+ <div class="wrap">
+  <div class="hero-tekst">
+  <h1>Kopuły astronomiczne<br class="d"> i&nbsp;automatyka obserwatoriów <small>Państwa okno na Wszechświat</small></h1>
+  <svg class="luk" viewBox="0 0 160 24" aria-hidden="true"><path d="M2 21H118C138 21 150 13 156 3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+  <p>Ponad 700 kopuł ScopeDome pracuje w&nbsp;Europie, obu Amerykach, Afryce, Azji i&nbsp;Australii. Każdą składamy w&nbsp;naszej fabryce, zanim wyruszy do Państwa.</p>
+  </div>
+  <div class="akcje">
+   <a class="przycisk p-luk" href="#zapytanie">Zapytanie ofertowe</a>
+   <a class="przycisk p-jasny" href="#kopuly">Wybierz kopułę</a>
+  </div>
+ </div>
+ <span class="podpis-foto">Trzy kopuły ScopeDome 4M, Chile</span>
+</section>
+
+<section class="sekcja" id="kopuly">
+ <div class="wrap">
+  <div class="glowa">
+   <div><h2>Kopuły ScopeDome</h2><svg class="luk" viewBox="0 0 160 24" aria-hidden="true"><path d="M2 21H118C138 21 150 13 156 3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+   <p>Od przydomowego obserwatorium po kopułę dla uczelni. Kopuły wykonujemy ręcznie z laminatu poliestrowo-szklanego, a współpracę z teleskopem zapewnia nasze oprogramowanie zgodne z ASCOM.</p>
+  </div>
+  <svg class="skala" viewBox="0 -14 1176 186" role="img" aria-label="Porównanie średnic kopuł: 2 m, 3 m, 4 m i 5,5 m">
+   <path d="M0 140H1060C1110 140 1145 118 1172 76" fill="none" stroke="#F5853D" stroke-width="2.5" stroke-linecap="round"/>
+   <path d="M40 140A52 52 0 0 1 144 140" fill="#EEF3FD" stroke="currentColor" stroke-width="2"/>
+   <path d="M210 140A78 78 0 0 1 366 140" fill="#EEF3FD" stroke="currentColor" stroke-width="2"/>
+   <path d="M432 140A104 104 0 0 1 640 140" fill="#EEF3FD" stroke="currentColor" stroke-width="2"/>
+   <path d="M710 140A143 143 0 0 1 996 140" fill="#EEF3FD" stroke="currentColor" stroke-width="2"/>
+   <text x="92" y="166" text-anchor="middle">2M · 2 m</text>
+   <text x="288" y="166" text-anchor="middle">3M · 3 m</text>
+   <text x="536" y="166" text-anchor="middle">4M · 4 m</text>
+   <text x="853" y="166" text-anchor="middle">55M · 5,5 m</text>
+  </svg>
+  <div class="modele">
+   <article class="model">
+ <div class="model-foto"><img src="img/m-2m-600.webp" srcset="img/m-2m-600.webp 600w, img/m-2m-1000.webp 1000w" sizes="(max-width:700px) 600px, (max-width:1100px) 46vw, 420px" width="1000" height="750" alt="Kopuła ScopeDome 2M w Australii" loading="lazy" decoding="async"></div>
+ <div class="model-opis">
+  <h3>ScopeDome 2M</h3>
+  <svg class="horyzont" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12H330C360 12 378 8 396 1" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+  <p>Dostarczana zmontowana i przetestowana. Gotowa do pracy zaraz po rozpakowaniu.</p>
+  <dl><div><dt>średnica</dt><dd>2000 mm</dd></div><div><dt>okno</dt><dd>590 mm</dd></div><div><dt>waga</dt><dd>ok. 250 kg</dd></div></dl>
+  <a class="wiecej" href="#zapytanie">Zapytaj o 2M</a>
+ </div>
+</article><article class="model">
+ <div class="model-foto"><img src="img/m-3m-600.webp" srcset="img/m-3m-600.webp 600w, img/m-3m-1000.webp 1000w" sizes="(max-width:700px) 600px, (max-width:1100px) 46vw, 420px" width="1000" height="557" alt="Kopuła ScopeDome 3M w Szwecji o zachodzie słońca" loading="lazy" decoding="async"></div>
+ <div class="model-opis">
+  <h3>ScopeDome 3M</h3>
+  <svg class="horyzont" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12H330C360 12 378 8 396 1" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+  <p>Nasz najpopularniejszy model. Okno o szerokości metra i swobodny widok na zenit.</p>
+  <dl><div><dt>średnica</dt><dd>3000 mm</dd></div><div><dt>klapa</dt><dd>1000 mm</dd></div><div><dt>teleskop</dt><dd>do 90 cm</dd></div></dl>
+  <a class="wiecej" href="#zapytanie">Zapytaj o 3M</a>
+ </div>
+</article><article class="model">
+ <div class="model-foto"><img src="img/m-4m-600.webp" srcset="img/m-4m-600.webp 600w, img/m-4m-1000.webp 1000w" sizes="(max-width:700px) 600px, (max-width:1100px) 46vw, 420px" width="1000" height="666" alt="Kopuły ScopeDome 4M w Chile nocą" loading="lazy" decoding="async"></div>
+ <div class="model-opis">
+  <h3>ScopeDome 4M</h3>
+  <svg class="horyzont" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12H330C360 12 378 8 396 1" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+  <p>Osiem elementów laminatu, dwa silniki i enkoder, który pilnuje położenia kopuły.</p>
+  <dl><div><dt>średnica</dt><dd>4000 mm</dd></div><div><dt>klapa</dt><dd>1400 mm</dd></div><div><dt>teleskop</dt><dd>do 120 cm</dd></div></dl>
+  <a class="wiecej" href="#zapytanie">Zapytaj o 4M</a>
+ </div>
+</article><article class="model">
+ <div class="model-foto"><img src="img/m-55m-600.webp" srcset="img/m-55m-600.webp 600w, img/m-55m-1000.webp 1000w" sizes="(max-width:700px) 600px, (max-width:1100px) 46vw, 420px" width="1000" height="750" alt="Kopuła ScopeDome 55M w Konarzewie" loading="lazy" decoding="async"></div>
+ <div class="model-opis">
+  <h3>ScopeDome 55M</h3>
+  <svg class="horyzont" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12H330C360 12 378 8 396 1" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+  <p>Największa kopuła w ofercie, dla uczelni, planetariów i obserwatoriów zawodowych.</p>
+  <dl><div><dt>średnica</dt><dd>5500 mm</dd></div><div><dt>klapa</dt><dd>1700 mm</dd></div><div><dt>teleskop</dt><dd>do 150 cm</dd></div></dl>
+  <a class="wiecej" href="#zapytanie">Zapytaj o 55M</a>
+ </div>
+</article><article class="model">
+ <div class="model-foto"><img src="img/m-clam-600.webp" srcset="img/m-clam-600.webp 600w, img/m-clam-1000.webp 1000w" sizes="(max-width:700px) 600px, (max-width:1100px) 46vw, 420px" width="1000" height="750" alt="Trzy kopuły ScopeDome Clamshell 3M w Chalinie" loading="lazy" decoding="async"></div>
+ <div class="model-opis">
+  <h3>ScopeDome Clamshell 3M</h3>
+  <svg class="horyzont" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12H330C360 12 378 8 396 1" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+  <p>Trzy klapy bez synchronizacji z teleskopem. Do śledzenia satelitów i szybkich przeglądów nieba.</p>
+  <dl><div><dt>średnica</dt><dd>3,0 m</dd></div><div><dt>klapy</dt><dd>3</dd></div><div><dt>otwarcie</dt><dd>80 s</dd></div></dl>
+  <a class="wiecej" href="#zapytanie">Zapytaj o Clamshell 3M</a>
+ </div>
+</article><article class="model">
+ <div class="model-foto"><img src="img/m-ror-600.webp" srcset="img/m-ror-600.webp 600w, img/m-ror-1000.webp 1000w" sizes="(max-width:700px) 600px, (max-width:1100px) 46vw, 420px" width="1000" height="667" alt="Obserwatorium ScopeDome RollOffRoof" loading="lazy" decoding="async"></div>
+ <div class="model-opis">
+  <h3>ScopeDome RollOffRoof</h3>
+  <svg class="horyzont" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12H330C360 12 378 8 396 1" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+  <p>Obserwatorium z odsuwanym dachem, sterowanym kartą ROR. Do trzech sekcji dachu.</p>
+  <dl><div><dt>napęd</dt><dd>230 V</dd></div><div><dt>sterowanie</dt><dd>RS485</dd></div><div><dt>sekcje</dt><dd>do 3</dd></div></dl>
+  <a class="wiecej" href="#zapytanie">Zapytaj o RollOffRoof</a>
+ </div>
+</article>
+  </div>
+ </div>
+</section>
+
+<section class="sekcja budowa">
+ <div class="wrap">
+  <figure>
+   <img src="img/tech-wnetrze-900.webp" srcset="img/tech-wnetrze-900.webp 900w, img/tech-wnetrze-1600.webp 1600w" sizes="(max-width:1100px) 92vw, 600px" width="1600" height="721" alt="Wnętrze kopuły ScopeDome podczas montażu, napęd i bieżnia" loading="lazy" decoding="async">
+   <figcaption>Montaż kopuły ScopeDome 3M w Bieszczadach</figcaption>
+  </figure>
+  <div>
+   <h2>Zbudowana, żeby otwierać się w każdą pogodną noc</h2>
+   <svg class="luk" viewBox="0 0 160 24" aria-hidden="true"><path d="M2 21H118C138 21 150 13 156 3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+   <ul class="cechy">
+    <li><b>Laminat poliestrowo-szklany</b> o grubości do 6 mm, wzmocniony przetłoczeniami. Odporny na uderzenia, pogodę i promieniowanie UV.</li>
+    <li><b>Okno wtopione w obrys kuli</b>, zaprojektowane tak, żeby teleskop miał swobodny widok na zenit.</li>
+    <li><b>Szczelne połączenia elementów</b>, a jasna powłoka i szczelina przy podstawie ograniczają nagrzewanie wnętrza.</li>
+    <li><b>Enkoder na obwodzie kopuły</b> na bieżąco mierzy jej położenie, a sterownik koryguje pracę silników do pozycji teleskopu.</li>
+    <li><b>Od 7 do 9 elementów</b> w modelach 3M, 4M i 55M, co ułatwia transport i montaż nawet na wysokim budynku.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="sekcja auto" id="automatyka">
+ <div class="wrap">
+  <figure>
+   <img src="img/auto-ror-card-700.webp" srcset="img/auto-ror-card-700.webp 700w, img/auto-ror-card-1200.webp 1200w" sizes="(max-width:1100px) 92vw, 560px" width="1200" height="900" alt="Karta sterująca ScopeDome RollOffRoof z przewodami" loading="lazy" decoding="async">
+   <figcaption>Karta sterująca ScopeDome RollOffRoof</figcaption>
+  </figure>
+  <div>
+   <h2>Automatyka obserwatorium</h2>
+   <svg class="luk" viewBox="0 0 160 24" aria-hidden="true"><path d="M2 21H118C138 21 150 13 156 3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+   <p class="wstep">Elektronikę i oprogramowanie projektujemy sami. Dzięki temu obserwacje można prowadzić w pełni zdalnie, nawet gdy kopuła stoi wiele kilometrów od obserwatora.</p>
+   <ul class="lista-auto">
+    <li><b>ScopeDome Arduino Card 1.3</b><span>karta sterująca obrotem kopuły i klapą</span></li><li><b>ScopeDome ASCOM driver</b><span>łączy kopułę z oprogramowaniem teleskopu, także przy pracy zdalnej</span></li><li><b>Karta RollOffRoof RS485</b><span>silniki dachu odsuwanego, czujniki otwarcia i zamknięcia, do trzech sekcji</span></li><li><b>ScopeDome Cloud Sensor</b><span>czujnik nieba dla automatyki obserwatorium</span></li><li><b>Sterownik silnika 12V PWM</b><span>dla kopuł w wersji 12 V DC</span></li><li><b>Okablowanie Plug and Play</b><span>gotowe przewody do karty ScopeDome Arduino</span></li><li><b>Napędy 230 V</b><span>napęd obrotowy kopuły i napęd klapy</span></li>
+   </ul>
+   <p class="uwaga">Automatyka ScopeDome sprawdza się też w kopułach i obserwatoriach z odsuwanym dachem innych producentów.</p>
+  </div>
+ </div>
+</section>
+
+<section class="sekcja realizacje" id="realizacje">
+ <div class="wrap">
+  <div class="glowa">
+   <div><h2>Ponad 700 kopuł pod niebem całego świata</h2><svg class="luk" viewBox="0 0 160 24" aria-hidden="true"><path d="M2 21H118C138 21 150 13 156 3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+   <div>
+    <p>Od przydomowych obserwatoriów po uczelnie i planetaria. Kilka miejsc, w których pracują kopuły ScopeDome.</p>
+    <div class="tor-nav">
+     <button type="button" data-kier="-1" aria-label="Poprzednie"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+     <button type="button" data-kier="1" aria-label="Następne"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="tor" tabindex="0" aria-label="Realizacje, przewiń w bok">
+  <figure class="real" style="--ar:1.084"><img src="img/r-usa-320.webp" srcset="img/r-usa-320.webp 1x, img/r-usa-640.webp 2x" width="347" height="320" alt="ScopeDome 3M, USA" loading="lazy" decoding="async" draggable="false"><figcaption><b>USA</b><span>ScopeDome 3M</span></figcaption></figure><figure class="real" style="--ar:3.322"><img src="img/r-otivar-320.webp" srcset="img/r-otivar-320.webp 1x, img/r-otivar-640.webp 2x" width="1063" height="320" alt="2 kopuły 3M, Otívar, Hiszpania" loading="lazy" decoding="async" draggable="false"><figcaption><b>Otívar, Hiszpania</b><span>2 kopuły 3M</span></figcaption></figure><figure class="real" style="--ar:1.828"><img src="img/r-tajwan-320.webp" srcset="img/r-tajwan-320.webp 1x, img/r-tajwan-640.webp 2x" width="585" height="320" alt="ScopeDome 3M, Tajwan" loading="lazy" decoding="async" draggable="false"><figcaption><b>Tajwan</b><span>ScopeDome 3M</span></figcaption></figure><figure class="real" style="--ar:1.334"><img src="img/r-poznan-320.webp" srcset="img/r-poznan-320.webp 1x, img/r-poznan-640.webp 2x" width="427" height="320" alt="ScopeDome 55M, Poznań" loading="lazy" decoding="async" draggable="false"><figcaption><b>Poznań</b><span>ScopeDome 55M</span></figcaption></figure><figure class="real" style="--ar:1.772"><img src="img/r-francja-320.webp" srcset="img/r-francja-320.webp 1x, img/r-francja-640.webp 2x" width="567" height="320" alt="ScopeDome 3M, Francja" loading="lazy" decoding="async" draggable="false"><figcaption><b>Francja</b><span>ScopeDome 3M</span></figcaption></figure><figure class="real" style="--ar:1.822"><img src="img/r-rumunia-320.webp" srcset="img/r-rumunia-320.webp 1x, img/r-rumunia-640.webp 2x" width="583" height="320" alt="Clamshell 3M, Rumunia" loading="lazy" decoding="async" draggable="false"><figcaption><b>Rumunia</b><span>Clamshell 3M</span></figcaption></figure><figure class="real" style="--ar:1.334"><img src="img/r-niemcy-320.webp" srcset="img/r-niemcy-320.webp 1x, img/r-niemcy-640.webp 2x" width="427" height="320" alt="ScopeDome 3M, Niemcy" loading="lazy" decoding="async" draggable="false"><figcaption><b>Niemcy</b><span>ScopeDome 3M</span></figcaption></figure><figure class="real" style="--ar:2.219"><img src="img/r-niepolomice-320.webp" srcset="img/r-niepolomice-320.webp 1x, img/r-niepolomice-640.webp 2x" width="710" height="320" alt="ScopeDome 55M, Niepołomice" loading="lazy" decoding="async" draggable="false"><figcaption><b>Niepołomice</b><span>ScopeDome 55M</span></figcaption></figure><figure class="real" style="--ar:2.131"><img src="img/r-portugalia-320.webp" srcset="img/r-portugalia-320.webp 1x, img/r-portugalia-640.webp 2x" width="682" height="320" alt="Clamshell 3M, Portugalia" loading="lazy" decoding="async" draggable="false"><figcaption><b>Portugalia</b><span>Clamshell 3M</span></figcaption></figure><figure class="real" style="--ar:1.334"><img src="img/r-korea-320.webp" srcset="img/r-korea-320.webp 1x, img/r-korea-640.webp 2x" width="427" height="320" alt="ScopeDome 3M, Korea Południowa" loading="lazy" decoding="async" draggable="false"><figcaption><b>Korea Południowa</b><span>ScopeDome 3M</span></figcaption></figure><figure class="real" style="--ar:1.337"><img src="img/r-hiszpania-320.webp" srcset="img/r-hiszpania-320.webp 1x, img/r-hiszpania-640.webp 2x" width="428" height="320" alt="kopuły 2M i 3M, Hiszpania" loading="lazy" decoding="async" draggable="false"><figcaption><b>Hiszpania</b><span>kopuły 2M i 3M</span></figcaption></figure><figure class="real" style="--ar:2.219"><img src="img/r-australia-320.webp" srcset="img/r-australia-320.webp 1x, img/r-australia-640.webp 2x" width="710" height="320" alt="ScopeDome 3M, Australia" loading="lazy" decoding="async" draggable="false"><figcaption><b>Australia</b><span>ScopeDome 3M</span></figcaption></figure><figure class="real" style="--ar:1.500"><img src="img/r-krakow-320.webp" srcset="img/r-krakow-320.webp 1x, img/r-krakow-640.webp 2x" width="480" height="320" alt="montaż kopuły 4M, Kraków" loading="lazy" decoding="async" draggable="false"><figcaption><b>Kraków</b><span>montaż kopuły 4M</span></figcaption></figure>
+ </div>
+ <div class="wrap">
+  <div class="dol">
+   <a href="#realizacje">Mapa obserwatoriów ScopeDome</a>
+   <a href="#realizacje">Listy referencyjne</a>
+  </div>
+ </div>
+</section>
+
+<section class="sekcja" id="dystrybutorzy">
+ <div class="wrap">
+  <div class="glowa">
+   <div><h2>Bezpośrednio od nas albo u dystrybutora</h2><svg class="luk" viewBox="0 0 160 24" aria-hidden="true"><path d="M2 21H118C138 21 150 13 156 3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+   <p>Nasze produkty można zamówić bezpośrednio w ScopeDome albo u oficjalnych dystrybutorów na kilku kontynentach.</p>
+  </div>
+  <ul class="dystr">
+   <li><b>USA</b><span>Telescopes.net</span></li><li><b>Hongkong</b><span>Galaxy Scientific Group</span></li><li><b>Włochy</b><span>SkyPoint.it</span></li><li><b>Niemcy</b><span>Astrolumina.de, Dome Parts Optical</span></li><li><b>Tajwan</b><span>Nick Enterprise Co.</span></li><li><b>Australia i Nowa Zelandia</b><span>ScopeDome Australia</span></li><li><b>Polska</b><span>Delta sp.j. AstroDomes &amp; Planetariums</span></li><li><b>Oman, ZEA, Arabia Saudyjska, Katar, Bahrajn, Kuwejt</b><span>Astronomical Solutions Company</span></li><li><b>Turcja</b><span>Astromed</span></li><li><b>Grecja</b><span>Planetarium of Thessaloniki</span></li><li><b>Bułgaria</b><span>Andromeda Ltd.</span></li>
+  </ul>
+  <div class="sklep">
+   <a class="przycisk p-granat" href="#dystrybutorzy">Sklep internetowy ScopeDome</a>
+   <p>Zamówienia online w osobnym sklepie ScopeDome.</p>
+  </div>
+ </div>
+</section>
+
+<section class="sekcja zapytanie" id="zapytanie">
+ <div class="wrap">
+  <div>
+   <h2>Zapytanie ofertowe</h2>
+   <svg class="luk" viewBox="0 0 160 24" aria-hidden="true"><path d="M2 21H118C138 21 150 13 156 3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+   <p class="wstep">Prosimy napisać, gdzie stanie obserwatorium i z jakim teleskopem ma pracować kopuła. Odpowiemy z propozycją modelu i automatyki.</p>
+   <div class="kontakt-dane">
+    <div><b>E-mail</b><a href="mailto:info@scopedome.com">info@scopedome.com</a></div>
+    <div><b>Przemysław Rudź</b><span>dyrektor handlowy, logistyka</span><br><a href="tel:+48504227170">+48 504 227 170</a></div>
+    <div><b>ScopeDome</b><span>ul. Jaśminowa 29, 76-200 Słupsk, Polska</span></div>
+   </div>
+  </div>
+  <form id="form" novalidate>
+   <label>Imię i nazwisko<input name="imie" autocomplete="name"></label>
+   <label>E-mail<input name="email" type="email" autocomplete="email"></label>
+   <label>Model<select name="model"><option>ScopeDome 2M</option><option selected>ScopeDome 3M</option><option>ScopeDome 4M</option><option>ScopeDome 55M</option><option>ScopeDome Clamshell 3M</option><option>ScopeDome RollOffRoof</option><option>Sama automatyka</option><option>Jeszcze nie wiem</option></select></label>
+   <label>Kraj i miejsce montażu<input name="miejsce"></label>
+   <label class="cala">Teleskop (opcjonalnie)<input name="teleskop" placeholder="np. PlaneWave CDK 700"></label>
+   <label class="cala">Wiadomość<textarea name="wiadomosc"></textarea></label>
+   <button class="przycisk p-luk" type="submit">Wyślij zapytanie</button>
+   <p class="info-form" id="info-form">To podgląd strony, formularz jeszcze niczego nie wysyła.</p>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer class="stopka" id="pobieranie">
+ <div class="wrap">
+  <div>
+   <img src="img/logo-scopedome.webp" width="500" height="155" alt="ScopeDome" style="height:40px;width:auto" loading="lazy">
+   <svg class="luk" viewBox="0 0 160 24" aria-hidden="true"><path d="M2 21H118C138 21 150 13 156 3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+   <p style="margin:12px 0 0">Kopuły astronomiczne i automatyka obserwatoriów.<br>ul. Jaśminowa 29, 76-200 Słupsk</p>
+  </div>
+  <div><h3>Kopuły</h3><ul><li><a href="#kopuly">2M, 3M, 4M, 55M</a></li><li><a href="#kopuly">Clamshell 3M</a></li><li><a href="#kopuly">RollOffRoof</a></li></ul></div>
+  <div><h3>Pobieranie</h3><ul><li><a href="#pobieranie">Sterowniki i oprogramowanie</a></li><li><a href="#pobieranie">Instrukcje montażu</a></li><li><a href="#pobieranie">Modele 3D i projekty</a></li></ul></div>
+  <div><h3>ScopeDome</h3><ul><li><a href="#realizacje">Realizacje i mapa</a></li><li><a href="#dystrybutorzy">Dystrybutorzy</a></li><li><a href="#pobieranie">Forum</a></li><li><a href="#zapytanie">Kontakt</a></li></ul></div>
+  <div class="stopka-dol"><span>© 2026 ScopeDome</span><a class="wylinka-badge" href="https://wylinka.pl/?utm_source=scopedome.com&amp;utm_medium=stopka&amp;utm_campaign=wykonanie" rel="noopener" title="Strona wykonana przez Wylinka"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" fill="currentColor"><path d="M9.8 22.8l-1.2-7.9 2.2-3.7 15.5 4.6-.5 1.5-7.2 5.5 4.7 15.6 5-15.6 7 0 4.1 12.7-4.2-.9-2.6 1.8-.8-2.2-5.3 15.6-4.3 0 .4 .2-2.1 2.8-1.3-1.1 1.1-1.4-3.1 .2-.1-1.7 2.2-.1-5.7-16.5-4.8 .6-.8 3.1 0 .5-.3 .5 .8 2.2-1.6 .5-.4-1.3-.8 1.6-1.5-.8 .8-1.6-1.4 .6-.6-1.6 2.3-.8 .2-.4 1.3-4.8 5.9-.8-2.4-6.9zM15.2 13.7l-.1-.4-.4 .8-.1 .8 .1 1 .1 .4 .3 .7 .3-.9 .1-.7 0-.8z"/><path class="wy-pod" d="M37.1 49.8l-4.5-13.3 2.6-1.8 4.2 .9 .9 2.8 3-9.7 0-.5 .1-.8 3.2-8.4 .5-1 .6-1 .9-1.1 1.3-1 1.1-.7 1.4-.5 1.4-.3 .7 0 .9 0 1.2 .3 1.4 .6 .8 .5 .7 .7 .6 .7 .5 .9 .3 .9 .1 .9 0 .8-.2 .9-.5 .9-.5 .6-.7 .5-.7 .3-.1-.1 0-.1 .5-.5 .3-.7 .2-.5 0-.6-.1-.6-.3-.7-.4-.5-.4-.4-.5-.3-.6-.3-.7 0-.7 .1-.6 .1-.5 .4-.5 .5-.3 .5-.2 .7-.1 1.5-1.4 5.1-.8 3.3-.3 .7-.5 .7-6 17.5 1.9 .1-.1 1.7-3.1-.2 1.1 1.4-1.3 1.1-2.1-2.8 .4-.2z"/><path class="wy-old" d="M40.8 50l.4-.2-4.1 0-4.2-12.5 2.5-1.7 4.3 .9 .6 1.9 .6-1.6 0-.3 2.4-7.8 0-.5 .1-.8 3.2-8.4 .4-.8 .6-.9 .9-1.2 .9-.9 1.3-.8 1.4-.6 1.2-.3 1.4-.1 1.3 .1 .6 .2 .8 .3 1.1 .6 .9 .7 .7 .9 .5 .9 .3 .9 .1 1.1-.1 .9-.3 .9-.4 .7-.6 .7-.6 .4-.6 .2-.1-.1 0-.1 .5-.5 .3-.7 .2-.5 0-.5-.1-.6-.2-.6-.3-.5-.4-.5-.5-.3-.6-.3-.7-.1-.6 0-.6 .1-.6 .3-.6 .5-.3 .4-.2 .5-.1 .5-.1 1.5-1.4 5.1-.8 3.3-.3 .7-.5 .7-6 17.5 1.9 .1-.1 1.7-3.1-.2 1.1 1.4-1.3 1.1zM49.6 17.1l.6 1.7-1.5 1.9 .4 .4 1.8-2.1-.7-2.1zM48.1 28.3l.5 1.8-1.7 1.8 .4 .4 1.9-2-.6-2.2zM37.9 41.7l1.7-1.5-.4-.4-1.7 1.4zM42.6 38.7l-1.5 2.8 1.1 2-1.3 2.6 .5 .2 1.5-2.8-1.1-2 1.4-2.5z"/></svg><span>wykonanie: <b>Wylinka</b></span></a></div>
+ </div>
+</footer>
+
+<script>
+(function(){
+ var bg=document.querySelector('.burger'),m=document.getElementById('menu');
+ bg.addEventListener('click',function(){var o=m.classList.toggle('otwarte');bg.setAttribute('aria-expanded',o)});
+ m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.classList.remove('otwarte');bg.setAttribute('aria-expanded','false')})});
+ var tor=document.querySelector('.tor');
+ document.querySelectorAll('[data-kier]').forEach(function(b){b.addEventListener('click',function(){tor.scrollBy({left:+b.dataset.kier*Math.max(320,tor.clientWidth*.7),behavior:'smooth'})})});
+ var x0,s0,ciag=false;
+ tor.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;ciag=true;x0=e.clientX;s0=tor.scrollLeft;tor.classList.add('ciagnie');tor.setPointerCapture(e.pointerId)});
+ tor.addEventListener('pointermove',function(e){if(ciag)tor.scrollLeft=s0-(e.clientX-x0)});
+ function stop(){if(!ciag)return;ciag=false;tor.classList.remove('ciagnie')}
+ tor.addEventListener('pointerup',stop);tor.addEventListener('pointercancel',stop);
+ document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('info-form').textContent='W podglądzie formularz nie wysyła wiadomości. Na docelowej stronie zapytanie trafi na info@scopedome.com.'});
+})();
+</script>
+</body>
+</html>
